@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // @ts-ignore - art.js 는 순수 JS.
 import { HAT_IDS, Slime } from '../art';
@@ -36,14 +37,16 @@ export default function ProfileModal({ visible, initial, isNew, onClose, onSave,
     setQuizLength(initial?.quizLength ?? DEFAULT_QUIZ_LENGTH);
   }, [visible, initial]);
 
+  const insets = useSafeAreaInsets();
+
   function submit() {
     onSave({ name: name.trim() || '친구', hat, color, difficulty, quizLength });
   }
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
       <Pressable style={styles.scrim} onPress={submit} />
-      <View style={styles.sheet}>
+      <View style={[styles.sheet, { paddingBottom: 18 + insets.bottom }]}>
         <View style={styles.grab} />
         <Text style={styles.sheetTitle}>{isNew ? '새 친구 만들기' : '슬라임 꾸미기'}</Text>
 

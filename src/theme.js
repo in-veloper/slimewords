@@ -12,7 +12,7 @@ export const C = {
   sky: '#4EC0E4',
   gold: '#FFC64B',
   ink: '#4A2B45',
-  inkSoft: '#96718F',
+  inkSoft: '#75516F',
   inkFaint: '#C7A9C2',
 };
 
